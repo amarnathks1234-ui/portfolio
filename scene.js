@@ -375,6 +375,10 @@
     var unit = h / 3.5;                      // pixels per world unit on the portrait plane
     var visH = cssH / unit;
     camD = visH / (2 * Math.tan(FOV / 2));
+
+    // keep the right-hand panel on screen: limit how far it sits beyond the photo's right edge
+    var room = (document.documentElement.clientWidth - img.getBoundingClientRect().right) / unit;
+    groups.slabB.px = clamp(0.7 + room, 0.9, 1.7);
     perspective(FOV, cssW / cssH, 0.5, camD + 12, P);
     lookAt([0, 0, camD], [0, 0, 0], [0, 1, 0], V);
     mul(P, V, VP);
@@ -394,7 +398,7 @@
     var e = reduced() ? 1 : easeOutExpo(clamp((tNow - g.delay - 0.1) / 1.6, 0, 1));
     var inv = 1 - e;
     var drift = idleDrift() ? Math.sin(tNow * 0.7 + g.delay * 9) * 0.035 : 0;
-    var px = g.pos[0], py = g.pos[1] - 0.7 * inv + drift, pz = g.pos[2] - 5.5 * inv + g.spread * spread;
+    var px = g.px !== undefined ? g.px : g.pos[0], py = g.pos[1] - 0.7 * inv + drift, pz = g.pos[2] - 5.5 * inv + g.spread * spread;
     var rx = g.rot[0], ry = g.rot[1] + g.dir * 0.85 * inv, rz = g.rot[2] + g.dir * 0.16 * inv;
     var gy = yaw + spread * 0.3;
     mul(rotY(gy, R1), rotX(pitch, R2), A);              // group rotation about the origin
