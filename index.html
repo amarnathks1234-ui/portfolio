@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
     rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>document.documentElement.classList.add('js');</script>
   <style>
     /* ===== CSS RESET & BASE ===== */
     *,
@@ -98,9 +98,7 @@
     }
 
     nav.scrolled {
-      background: rgba(10, 10, 10, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(10, 10, 10, 0.94);
       border-bottom: 1px solid var(--border);
     }
 
@@ -150,7 +148,7 @@
       list-style: none;
       background: rgba(20, 20, 20, 0.9);
       border: 1px solid var(--border);
-      border-radius: 100px;
+      border-radius: 10px;
       padding: 6px 8px;
     }
 
@@ -160,7 +158,7 @@
       font-size: 13px;
       font-weight: 500;
       padding: 6px 16px;
-      border-radius: 100px;
+      border-radius: 7px;
       transition: color var(--transition), background var(--transition);
     }
 
@@ -175,7 +173,7 @@
       align-items: center;
       gap: 6px;
       padding: 10px 20px;
-      border-radius: 100px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 500;
       background: #1a1a1a;
@@ -388,7 +386,7 @@
       left: 0;
       right: 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      background: rgba(255, 255, 255, 0.22);
       opacity: 0;
       transition: opacity var(--transition);
     }
@@ -626,7 +624,7 @@
     .project-thumb {
       width: 100%;
       height: 200px;
-      background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+      background: #161616;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -637,8 +635,16 @@
     .project-thumb-pattern {
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
+      background: none;
+    }
+
+    .project-thumb img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
     }
 
     .project-thumb-label {
@@ -662,7 +668,7 @@
 
     .project-tag {
       padding: 3px 10px;
-      border-radius: 100px;
+      border-radius: 5px;
       font-size: 10px;
       font-weight: 600;
       background: #1e1e1e;
@@ -965,60 +971,11 @@
       gap: 10px;
     }
 
-    /* ===== ANIMATIONS ===== */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-    }
+    /* ===== ANIMATIONS =====
+       Scroll reveals, 3D depth and hover motion live in motion.css (loaded after this block).
+       Elements are only hidden for reveal when JavaScript is running (html.js). */
 
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .stagger>* {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .stagger.visible>*:nth-child(1) {
-      opacity: 1;
-      transform: none;
-      transition-delay: 0.00s;
-    }
-
-    .stagger.visible>*:nth-child(2) {
-      opacity: 1;
-      transform: none;
-      transition-delay: 0.10s;
-    }
-
-    .stagger.visible>*:nth-child(3) {
-      opacity: 1;
-      transform: none;
-      transition-delay: 0.20s;
-    }
-
-    .stagger.visible>*:nth-child(4) {
-      opacity: 1;
-      transform: none;
-      transition-delay: 0.30s;
-    }
-
-    /* ===== CURSOR GLOW ===== */
-    .cursor-glow {
-      position: fixed;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 1;
-      transform: translate(-50%, -50%);
-      transition: left 0.12s ease, top 0.12s ease;
-    }    /* ===== RESPONSIVE ===== */
+    /* ===== RESPONSIVE ===== */
 
     /* ---- Mobile top bar: hidden on desktop ---- */
     .mob-topbar {
@@ -1443,7 +1400,7 @@
       }
 
       .service-card::before {
-        background: linear-gradient(90deg, transparent, rgba(42, 107, 110, 0.15), transparent);
+        background: rgba(42, 107, 110, 0.3);
       }
 
       .service-icon {
@@ -1597,12 +1554,11 @@
 
       .project-thumb {
         height: 180px;
-        background: linear-gradient(135deg, #e8e4dc 0%, #ddd9d0 100%);
+        background: #e6e2d9;
       }
 
       .project-thumb-pattern {
-        background-image: radial-gradient(circle at 20% 30%, rgba(42, 107, 110, 0.06) 0%, transparent 50%),
-          radial-gradient(circle at 80% 70%, rgba(42, 107, 110, 0.04) 0%, transparent 50%);
+        background: none;
       }
 
       .project-thumb-label {
@@ -1746,21 +1702,6 @@
         border-color: rgba(0, 0, 0, 0.25);
       }
 
-      /* ---- Cursor glow: subtle on light bg ---- */
-      .cursor-glow {
-        background: radial-gradient(circle, rgba(42, 107, 110, 0.04) 0%, transparent 70%);
-      }
-
-      /* ---- Fade-up animations: reset opacity for light bg ---- */
-      .fade-up {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-
-      .fade-up.visible {
-        opacity: 1;
-        transform: none;
-      }
     }
 
     /* ---- Mobile portrait (≤600px) ---- */
@@ -1849,11 +1790,10 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="motion.css" />
 </head>
 
 <body>
-
-  <div class="cursor-glow" id="cursorGlow"></div>
 
   <!-- ===== MOBILE TOP BAR (hidden on desktop) ===== -->
   <div class="mob-topbar" aria-hidden="true">
@@ -1866,15 +1806,19 @@
   <nav id="navbar">
     <div class="container">
       <div class="nav-inner">
-        <ul class="nav-links" role="list">
-          <li><a href="#home" class="active" id="nav-home">Home</a></li>
-          <li><a href="#services" id="nav-services">Services</a></li>
-          <li><a href="#about" id="nav-about">About</a></li>
-          <li><a href="#skills" id="nav-skills">Skills</a></li>
-          <li><a href="#projects" id="nav-projects">Projects</a></li>
-        </ul>
+        <div class="nav-menu" id="navMenu">
+          <ul class="nav-links" role="list">
+            <li><a href="#home" class="active" id="nav-home">Home</a></li>
+            <li><a href="#services" id="nav-services">Services</a></li>
+            <li><a href="#about" id="nav-about">About</a></li>
+            <li><a href="#skills" id="nav-skills">Skills</a></li>
+            <li><a href="#projects" id="nav-projects">Projects</a></li>
+          </ul>
+          <a href="#contact" class="btn-nav">Let's Talk</a>
+        </div>
         <span class="nav-portfolio">PORTFOLIO</span>
-        <a href="#contact" class="btn-nav">Let's Talk</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false"
+          aria-controls="navMenu"><span></span><span></span></button>
       </div>
     </div>
   </nav>
@@ -1882,7 +1826,8 @@
   <!-- ===== HERO ===== -->
   <section id="home">
     <div class="container">
-      <div class="hero-inner">
+      <div class="hero-inner" id="heroInner">
+        <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
         <div class="hero-content">
           <p class="hero-eyebrow fade-up visible" style="transition-delay:0s">I am AMARNATH KS</p>
           <h1 class="hero-title fade-up visible" style="transition-delay:0.1s">
@@ -1950,7 +1895,8 @@
           FRONT END<br />DEVELOPER<br /><span class="mob-ks">AND</span><span class="mob-designer">DESIGNER</span>
         </h1>
 
-        <img class="hero-img" src="photo.png" alt="Amarnath KS" />
+        <img class="hero-img" id="heroImg" src="photo.png" alt="Amarnath KS" width="500" height="500"
+          fetchpriority="high" decoding="async" />
       </div>
     </div>
   </section>
@@ -2099,17 +2045,18 @@
         <article class="project-card">
           <div class="project-thumb">
             <div class="project-thumb-pattern"></div>
-            <div class="project-thumb-label">PROJECT 01</div>
+            <img src="projects/genz.jpg" alt="GENZ fashion store home page" width="1100" height="458" loading="lazy" decoding="async" />
           </div>
           <div class="project-body">
             <div class="project-tags-row">
-              <span class="project-tag">UI/UX</span>
-              <span class="project-tag">React</span>
+              <span class="project-tag">HTML/CSS</span>
+              <span class="project-tag">JS</span>
+              <span class="project-tag">FastAPI</span>
             </div>
-            <h3 class="project-title">PRAGATHI Website</h3>
-            <p class="project-desc">.</p>
+            <h3 class="project-title">GENZ Online Fashion E-Commerce Website</h3>
+            <p class="project-desc">Online fashion store with a product catalog, search, filtering, cart, wishlist and checkout, plus an admin dashboard. Backed by a FastAPI API with JWT authentication and a Supabase PostgreSQL database.</p>
             <div class="project-links">
-              <a href="#" class="project-link" id="proj1-live">
+              <a href="https://amarnathks1234-ui.github.io/GENZ/" class="project-link" id="proj1-live" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                   <polyline points="15 3 21 3 21 9" />
@@ -2117,7 +2064,7 @@
                 </svg>
                 Live Demo
               </a>
-              <a href="#" class="project-link" id="proj1-gh">GitHub</a>
+              <a href="https://github.com/amarnathks1234-ui/GENZ" class="project-link" id="proj1-gh" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
           </div>
         </article>
@@ -2125,18 +2072,17 @@
         <article class="project-card">
           <div class="project-thumb">
             <div class="project-thumb-pattern"></div>
-            <div class="project-thumb-label">PROJECT 02</div>
+            <img src="projects/divine.jpg" alt="Divine Technologies website home page" width="1100" height="458" loading="lazy" decoding="async" />
           </div>
           <div class="project-body">
             <div class="project-tags-row">
               <span class="project-tag">HTML/CSS</span>
               <span class="project-tag">JS</span>
             </div>
-            <h3 class="project-title">NEXORA E-Commerce Website</h3>
-            <p class="project-desc">A high-converting, mobile-first landing page for an online store with smooth
-              animations and optimized performance.</p>
+            <h3 class="project-title">DIVINE Technologies Business Website</h3>
+            <p class="project-desc">Business website for Divine Technologies, covering billing machines and POS systems. Includes a searchable product catalogue, a business software page, a client brands section and WhatsApp enquiry links.</p>
             <div class="project-links">
-              <a href="#" class="project-link" id="proj2-live">
+              <a href="https://amarnathks1234-ui.github.io/DIVINE/index.html" class="project-link" id="proj2-live" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                   <polyline points="15 3 21 3 21 9" />
@@ -2144,10 +2090,12 @@
                 </svg>
                 Live Demo
               </a>
-              <a href="#" class="project-link" id="proj2-gh">GitHub</a>
+              <a href="https://github.com/amarnathks1234-ui/DIVINE" class="project-link" id="proj2-gh" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
           </div>
         </article>
+      </div>
+    </div>
   </section>
 
   <!-- ===== CONTACT ===== -->
@@ -2241,14 +2189,8 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script>
-    // ===== CURSOR GLOW =====
-    const glow = document.getElementById('cursorGlow');
-    document.addEventListener('mousemove', e => {
-      glow.style.left = e.clientX + 'px';
-      glow.style.top = e.clientY + 'px';
-    });
-
     // ===== NAVBAR SCROLL =====
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
@@ -2561,6 +2503,8 @@
       });
     })();
   </script>
+  <script src="scene.js" defer></script>
+  <script src="motion.js" defer></script>
 </body>
 
 </html>
